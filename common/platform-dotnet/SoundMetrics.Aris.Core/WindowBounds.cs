@@ -77,6 +77,26 @@ namespace SoundMetrics.Aris.Core
             }
         }
 
+        /// <summary>
+        /// Produces a loose union of two instances from min(starts) and max(ends).
+        /// This includes any non-union space between the two bounds.
+        /// </summary>
+        /// <param name="this"></param>
+        /// <param name="b"></param>
+        /// <returns></returns>
+        public WindowBounds Union(in WindowBounds b)
+            => new(Distance.Min(this.WindowStart, b.WindowStart),
+                    Distance.Max(this.WindowEnd, b.WindowEnd));
+
+        public bool Contains(Distance d) => WindowStart <= d && d <= WindowEnd;
+
+        /// <summary>
+        /// Determines if this instance entirely contains the other.
+        /// </summary>
+        /// <param name="b"></param>
+        /// <returns></returns>
+        public bool Contains(in WindowBounds b) => Contains(b.WindowStart) && Contains(b.WindowEnd);
+
         public static implicit operator WindowBounds((float WindowStart, float WindowEnd) bounds)
             => ToWindowBounds(bounds);
 
