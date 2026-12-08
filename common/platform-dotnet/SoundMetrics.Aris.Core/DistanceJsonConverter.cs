@@ -20,7 +20,7 @@ namespace SoundMetrics.Aris.Core
             }
             else
             {
-                throw new JsonException("Could not parse SystemType value");
+                throw new JsonException($"Could not parse {nameof(Distance)} value");
             }
         }
 
