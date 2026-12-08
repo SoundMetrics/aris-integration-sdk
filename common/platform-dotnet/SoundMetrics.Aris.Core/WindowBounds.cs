@@ -2,10 +2,14 @@
 
 using System;
 using System.Diagnostics;
+using System.Runtime.Serialization;
+using System.Text.Json.Serialization;
 
 namespace SoundMetrics.Aris.Core
 {
     [DebuggerDisplay("[{WindowStart} - {WindowEnd}]")]
+    [DataContract]
+    [JsonConverter(typeof(WindowBoundsJsonConverter))]
     public struct WindowBounds : IEquatable<WindowBounds>
     {
         /// <summary>
